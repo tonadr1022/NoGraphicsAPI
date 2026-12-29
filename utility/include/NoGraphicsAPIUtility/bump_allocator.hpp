@@ -1,6 +1,7 @@
 #pragma once
 
 #include <NoGraphicsAPI/NoGraphicsAPI.hpp>
+#include <assert.h>
 
 namespace gpu
 {
@@ -31,6 +32,7 @@ public:
     {
         static_assert(alignof(T) <= alignment);
         const GpuCpuRange<byte> allocation = allocate_root(sizeof(T));
+        assert(allocation.size > 0);
         return {.cpu = reinterpret_cast<T*>(allocation.cpu), .gpu = reinterpret_cast<T*>(allocation.gpu), .size = allocation.size};
     }
 
